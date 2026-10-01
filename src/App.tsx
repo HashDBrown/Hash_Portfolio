@@ -21,6 +21,8 @@ import Plinko from './assets/Horse_Plinko.jpg'
 import GTA from './assets/Lab_GTA.jpg'
 import BSides from './assets/Bside.png'
 import { usePing } from './hooks/usePing';
+import mitreLogo from './assets/mitreLogo.png';
+import mitreAttackLogo from './assets/mitreAttackLogo.png';
 
 const formUrl = import.meta.env.VITE_FORMSPREE_URL;
 
@@ -257,7 +259,43 @@ function App() {
                     Experience
                   </h2>
 
-                 <div className="p-6 text-black dark:text-white grid-cols-4 grid-rows-3 gap-4 mt-1 mb-6 rounded-xl transition-all duration-300 transform border border-transparent hover:border-green-700 dark:hover:border-blue-300 hover:scale-105 !opacity-90 hover:!opacity-100 hover:bg-gray-100/50 dark:hover:bg-gray-900/50">
+                  <div className="p-6 text-black dark:text-white grid-cols-4 grid-rows-3 gap-4 mt-1 mb-6 rounded-xl transition-all duration-300 transform border border-transparent hover:border-green-700 dark:hover:border-blue-300 hover:scale-105 !opacity-90 hover:!opacity-100 hover:bg-gray-100/50 dark:hover:bg-gray-900/50">
+                  <span className=" col-span-1">2026 — Present</span>
+                  <div className=" col-span-3">
+                    <h3 className="text-lg font-semibold flex items-center gap-2 text-black dark:text-white mt-0">
+                      <img src={mitreLogo} alt="MITRE" className="w-8 h-8 object-contain" />
+                      Cyber Security Defense Intern · MITRE Corporation
+                    </h3>
+                    <p className="text-sm text-gray-600 dark:text-gray-300 mt-1 mb-0">
+                      • Engineered an AI agent with Pydantic that enriched vulnerability scanner findings with more reliable severity
+                      scoring, using long-term memory and user input to improve triage reliability by 30%. <br />
+                      • Built a platform-agnostic pipeline that ingests vulnerability findings via one API call and automatically normalizes,
+                      enriches, and visualizes them in Heimdall, with containers and storage hosted anywhere on the network.
+                    </p>
+                  </div>
+
+                  <div className="skills flex flex-wrap gap-4 mt-4 items-center">
+                    <div className="flex items-center gap-1">
+                      <img src="https://cdn.simpleicons.org/python/3776AB" alt="Python" className="w-5 h-5" />
+                      <span className="text-sm text-gray-800 dark:text-gray-100">Python</span>
+                    </div>
+                    <div className="flex items-center gap-1">
+                      <img src="https://cdn.simpleicons.org/docker/2496ED" alt="Docker" className="w-5 h-5" />
+                      <span className="text-sm text-gray-800 dark:text-gray-100">Docker</span>
+                    </div>
+                    <div className="flex items-center gap-1">
+                      <img src="https://cdn.simpleicons.org/pydantic/E92069" alt="Pydantic" className="w-5 h-5" />
+                      <span className="text-sm text-gray-800 dark:text-gray-100">Pydantic</span>
+                    </div>
+                    <div className="flex items-center gap-1">
+                      <span className="px-3 py-1 rounded-full bg-green-700 dark:bg-gray-800 flex items-center">
+                        <img src={mitreAttackLogo} alt="MITRE ATT&CK" className="h-4 object-contain" />
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-6 text-black dark:text-white grid-cols-4 grid-rows-3 gap-4 mt-1 mb-6 rounded-xl transition-all duration-300 transform border border-transparent hover:border-green-700 dark:hover:border-blue-300 hover:scale-105 !opacity-90 hover:!opacity-100 hover:bg-gray-100/50 dark:hover:bg-gray-900/50">
                   <span className=" col-span-1">2025 — 2026</span>
                   <div className=" col-span-3">
                     <h3 className="text-lg font-semibold text-black dark:text-white mt-0">
