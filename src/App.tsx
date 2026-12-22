@@ -84,7 +84,7 @@ function App() {
                   Hashim Alkhateeb
                 </h1>
                 <p className="mt-4 text-xl text-gray-700 dark:text-gray-300 prose m-auto">
-                  Hey! I'm Hashim, a cybersecurity engineer and software developer! Currently exploring AI Agent development.
+                  Hey! I'm Hashim!
                 </p>
 
                 <section
