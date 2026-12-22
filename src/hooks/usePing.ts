@@ -127,17 +127,59 @@ function labelFor(target: EventTarget | null): string | null {
   return `Link: ${host}`;
 }
 
+// Signs of a real person. 'scroll' is left out on purpose: the browser scrolls by itself
+// when a page loads with a #hash or restores its scroll position.
+const HUMAN_EVENTS = ['pointermove', 'pointerdown', 'wheel', 'touchstart', 'keydown'] as const;
+// Fallback for someone who just reads without touching anything.
+const DWELL_MS = 10_000;
+
 export function usePing() {
   useEffect(() => {
-    if (!read(KEYS.pinged)) {
+    // Puppeteer, Playwright and Selenium set this by default. Skip all tracking for them.
+    if (navigator.webdriver) return;
+
+    // Captured on load, before any in-page navigation changes the URL.
+    const landing = {
+      path: window.location.pathname + window.location.hash,
+      referrer: document.referrer || 'direct',
+      screen: `${window.screen.width}x${window.screen.height}`,
+      language: navigator.language,
+    };
+    attribution();
+
+    // The visit alert waits for the first interaction, or 10 seconds with the tab visible.
+    // Bots usually load the page and leave without doing either.
+    let timer: number | undefined;
+
+    function stopWaiting() {
+      window.clearTimeout(timer);
+      HUMAN_EVENTS.forEach((type) => window.removeEventListener(type, onHuman, true));
+      document.removeEventListener('visibilitychange', armTimer);
+    }
+
+    function sendVisit() {
+      stopWaiting();
+      if (read(KEYS.pinged)) return;
       write(KEYS.pinged, '1');
-      send({
-        type: 'visit',
-        path: window.location.pathname + window.location.hash,
-        referrer: document.referrer || 'direct',
-        screen: `${window.screen.width}x${window.screen.height}`,
-        language: navigator.language,
-      });
+      send({ type: 'visit', ...landing });
+    }
+
+    function onHuman(e: Event) {
+      if (e.isTrusted) sendVisit();
+    }
+
+    // The timer only runs while the tab is visible, and restarts if they switch away.
+    function armTimer() {
+      window.clearTimeout(timer);
+      if (document.visibilityState === 'visible') timer = window.setTimeout(sendVisit, DWELL_MS);
+    }
+
+    if (!read(KEYS.pinged)) {
+      HUMAN_EVENTS.forEach((type) =>
+        window.addEventListener(type, onHuman, { capture: true, passive: true }),
+      );
+      document.addEventListener('visibilitychange', armTimer);
+      armTimer();
     }
 
     const onClick = (e: MouseEvent) => {
@@ -155,6 +197,7 @@ export function usePing() {
     document.addEventListener('auxclick', onClick, true);
     document.addEventListener('submit', onSubmit, true);
     return () => {
+      stopWaiting();
       document.removeEventListener('click', onClick, true);
       document.removeEventListener('auxclick', onClick, true);
       document.removeEventListener('submit', onSubmit, true);
