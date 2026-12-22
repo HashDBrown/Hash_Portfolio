@@ -82,7 +82,7 @@ function App() {
                   Hashim Alkhateeb
                 </h1>
                 <p className="mt-4 text-xl text-gray-700 dark:text-gray-300 prose m-auto">
-                  Hey! I'm Hashim, a cybersecurity engineer and software developer! Currently exploring AI Agent development and studying for the CCNA.
+                  Hey! I'm Hashim, a cybersecurity engineer and software developer! Currently exploring AI Agent development.
                 </p>
 
                 <section
@@ -95,7 +95,45 @@ function App() {
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6 hover:shadow-green-700 dark:hover:shadow-blue300">
 
-                    {/* CSAP */}
+                    {/* CCNA */}
+                    <a
+                      href="https://www.credly.com/badges/699ffe06-7cac-411a-ad6b-3fbed32fffe6/public_url"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="block p-6 bg-white dark:bg-gray-800 rounded-xl shadow hover:shadow-lg border border-gray-200 dark:border-gray-700 transition transform hover:-translate-y-1"
+                      style={{ textDecoration: 'none' }}
+                    >
+                      <div className="flex gap-4">
+                        <img src="https://cdn.simpleicons.org/cisco/1BA0D7" alt="Cisco CCNA logo" className="w-12 h-12 object-contain" />
+                        <div>
+                          <h3 className="text-xl font-semibold text-gray-800 dark:text-white mb-1 mt-0">
+                            Cisco CCNA
+                          </h3>
+                          <p className="text-sm text-gray-600 dark:text-gray-400">
+                            Earned Dec. 2026 — Routing, switching, IP services, and network security.
+                          </p>
+                        </div>
+                      </div>
+                      <div className="skills flex flex-wrap gap-2 mt-4">
+                        <span className="px-3 py-1 rounded-full bg-gray-200 text-gray-800 dark:bg-gray-700 dark:text-gray-100">
+                          Routing & Switching
+                        </span>
+                        <span className="px-3 py-1 rounded-full bg-gray-200 text-gray-800 dark:bg-gray-700 dark:text-gray-100">
+                          Subnetting
+                        </span>
+                        <span className="px-3 py-1 rounded-full bg-gray-200 text-gray-800 dark:bg-gray-700 dark:text-gray-100">
+                          VLANs
+                        </span>
+                        <span className="px-3 py-1 rounded-full bg-gray-200 text-gray-800 dark:bg-gray-700 dark:text-gray-100">
+                          OSPF
+                        </span>
+                        <span className="px-3 py-1 rounded-full bg-gray-200 text-gray-800 dark:bg-gray-700 dark:text-gray-100">
+                          ACLs
+                        </span>
+                      </div>
+                    </a>
+
+                    {/* CCD */}
                     <a
                       href="https://www.credly.com/badges/5f76e2b6-a89d-4280-bb05-0a0ad5682e8d/public_url"
                       target="_blank"
@@ -498,7 +536,7 @@ function App() {
                       <span className="text-sm text-gray-800 dark:text-gray-100">Jira</span>
                     </div>
                     <div className="flex items-center gap-1">
-                      <img src="https://cdn.simpleicons.org/slack/4A154B" alt="Slack" className="w-5 h-5" />
+                      <img src="https://api.iconify.design/logos/slack-icon.svg" alt="Slack" className="w-5 h-5" />
                       <span className="text-sm text-gray-800 dark:text-gray-100">Slack</span>
                     </div>
                     <div className="flex items-center gap-1">
@@ -528,11 +566,11 @@ function App() {
                     {/* Degree Info */}
                     <div className="col-span-3">
                       <h3 className="text-lg font-semibold flex items-center gap-2 text-black dark:text-white mt-0">
-                        <i className="fa-solid fa-spinner text-lg text-gray-800 dark:text-white"></i>
+                        <i className="fa-solid fa-graduation-cap text-lg text-gray-800 dark:text-white"></i>
                         Master of Science in Computer Science · University of Central Florida
                       </h3>
                       <p className="text-sm text-gray-600 dark:text-gray-300 mt-1 mb-0">
-                        Currently pursuing a master's degree at UCF. Focus on advanced cybersecurity courses.
+                        <span className="font-bold text-green-700 dark:text-blue-300">GPA 4.0</span> · Courses in data structures, cybersecurity, & software development.
                       </p>
                     </div>
                   </div>
