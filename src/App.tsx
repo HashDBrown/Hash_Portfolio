@@ -20,6 +20,7 @@ import './embla.css'
 import Plinko from './assets/Horse_Plinko.jpg'
 import GTA from './assets/Lab_GTA.jpg'
 import BSides from './assets/Bside.png'
+import Graduation from './assets/MS_Graduation.jpg'
 import { usePing } from './hooks/usePing';
 import mitreLogo from './assets/mitreLogo.png';
 import mitreAttackLogo from './assets/mitreAttackLogo.png';
@@ -27,6 +28,7 @@ import mitreAttackLogo from './assets/mitreAttackLogo.png';
 const formUrl = import.meta.env.VITE_FORMSPREE_URL;
 
 const slides = [
+  { src: Graduation, alt: "Hashim in cap and gown at UCF", caption: "Graduated with my M.S. in Computer Science from UCF, Dec 2026" },
   { src: Plinko, alt: 'UCF Horse Plinko Event', caption: 'Horse Plinko 2025 hosted by Hack@UCF' },
   { src: GTA, alt: 'GTA Lab Session', caption: 'Computer Science 2 lab session' },
   { src: BSides, alt: 'BSidesOrlando', caption: 'BSides Orlando 2025 with my good friend Muzamil' },
@@ -36,7 +38,7 @@ const options: EmblaOptionsType = { loop: true };
 
 function App() {
   usePing();
-  let items = ["Certs", "Experience", "Projects", "Education", "Gallery", "Contact", "Resume", "LinkedIn", "Github"];
+  const items = ["Certs", "Experience", "Projects", "Education", "Gallery", "Contact", "Resume", "LinkedIn", "Github"];
   const [darkMode, setDarkMode] = useState(true);
 
   const setPageBg = (isDark: boolean) => {
@@ -600,6 +602,7 @@ function App() {
                     <div className="p-6 text-black dark:text-white grid-cols-4 grid-rows-3 gap-4 mt-1 mb-6 rounded-xl transition-all
                      duration-300 transform border border-transparent hover:border-green-700 dark:hover:border-blue-300 
                      hover:scale-105 !opacity-90 hover:!opacity-100 hover:bg-gray-100/50 dark:hover:bg-gray-900/50 cursor-pointer"
+                     data-track="Writeup: WebStrike"
                      onClick={() =>
                       window.open('/writeups/CD_WebStrike_WriteUp.pdf', '_blank', 'noopener,noreferrer')
                     }>
@@ -629,6 +632,7 @@ function App() {
                     <div className="p-6 text-black dark:text-white grid-cols-4 grid-rows-3 gap-4 mt-1 mb-6 rounded-xl transition-all
                      duration-300 transform border border-transparent hover:border-green-700 dark:hover:border-blue-300 
                      hover:scale-105 !opacity-90 hover:!opacity-100 hover:bg-gray-100/50 dark:hover:bg-gray-900/50 cursor-pointer"
+                     data-track="Writeup: AWS Raid"
                      onClick={() =>
                       window.open('/writeups/AWSRaid_Lab.pdf', '_blank', 'noopener,noreferrer')
                     }>
@@ -661,6 +665,7 @@ function App() {
                     <div className="p-6 text-black dark:text-white grid-cols-4 grid-rows-3 gap-4 mt-1 mb-6 rounded-xl transition-all
                      duration-300 transform border border-transparent hover:border-green-700 dark:hover:border-blue-300 
                      hover:scale-105 !opacity-90 hover:!opacity-100 hover:bg-gray-100/50 dark:hover:bg-gray-900/50 cursor-pointer"
+                     data-track="Writeup: RevengeHotels APT"
                      onClick={() =>
                       window.open('https://cyberdefenders.org/blueteam-ctf-challenges/achievements/HashDBrown/revengehotels-apt/', '_blank', 'noopener,noreferrer')
                     }>
@@ -716,6 +721,7 @@ function App() {
                   </h2>
 
                   <form
+                    data-track-submit="Sent contact form"
                     action={formUrl} // ← replace with your actual Formspree ID
                     method="POST"
                     className="grid grid-cols-1 gap-6 bg-white dark:bg-gray-800 p-6 rounded-xl shadow-md"
